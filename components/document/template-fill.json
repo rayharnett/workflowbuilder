@@ -1,0 +1,158 @@
+{
+  "id": "document-template-fill",
+  "name": "Fill Document Template",
+  "category": "document",
+  "description": "Fill a document template with data using LLM-assisted content generation",
+  "icon": "FileText",
+  "color": "#EC4899",
+  "inputs": [
+    {
+      "id": "templateContent",
+      "label": "Template Content",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "type": "object",
+      "required": true
+    },
+    {
+      "id": "country",
+      "label": "Country",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "filledDocument",
+      "label": "Filled Document",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "metadata",
+      "label": "Metadata",
+      "type": "object",
+      "required": false
+    }
+  ],
+  "properties": [
+    {
+      "id": "templateType",
+      "label": "Template Type",
+      "type": "select",
+      "defaultValue": "markdown",
+      "required": true,
+      "validation": {
+        "options": [
+          { "value": "markdown", "label": "Markdown" },
+          { "value": "html", "label": "HTML" },
+          { "value": "docx", "label": "Word Document" },
+          { "value": "plaintext", "label": "Plain Text" }
+        ]
+      }
+    },
+    {
+      "id": "templateSource",
+      "label": "Template Source",
+      "type": "select",
+      "defaultValue": "inline",
+      "required": true,
+      "validation": {
+        "options": [
+          { "value": "inline", "label": "Inline Template" },
+          { "value": "file", "label": "File Path" },
+          { "value": "url", "label": "URL" }
+        ]
+      }
+    },
+    {
+      "id": "inlineTemplate",
+      "label": "Inline Template",
+      "type": "textarea",
+      "required": false,
+      "conditional": {
+        "field": "templateSource",
+        "value": "inline"
+      },
+      "defaultValue": "# Reference Letter\n\nTo Whom It May Concern,\n\nThis letter serves as a reference for {{employeeName}}, who worked as {{jobTitle}} in our {{department}} from {{startDate}} to {{endDate}}.\n\n{{employeeDescription}}\n\nSincerely,\n{{managerName}}\n{{managerTitle}}"
+    },
+    {
+      "id": "templatePath",
+      "label": "Template File Path",
+      "type": "text",
+      "required": false,
+      "conditional": {
+        "field": "templateSource",
+        "value": "file"
+      }
+    },
+    {
+      "id": "templateUrl",
+      "label": "Template URL",
+      "type": "text",
+      "required": false,
+      "conditional": {
+        "field": "templateSource",
+        "value": "url"
+      }
+    },
+    {
+      "id": "countryTemplates",
+      "label": "Country-Specific Templates",
+      "type": "json",
+      "required": false,
+      "defaultValue": {
+        "US": "/templates/reference-letter-us.md",
+        "UK": "/templates/reference-letter-uk.md",
+        "CA": "/templates/reference-letter-ca.md",
+        "AU": "/templates/reference-letter-au.md"
+      }
+    },
+    {
+      "id": "llmInstruction",
+      "label": "LLM Instruction",
+      "type": "textarea",
+      "required": true,
+      "defaultValue": "Fill in the template with the provided employee data. Generate professional, accurate content for any placeholder fields. Ensure the tone is formal and appropriate for a reference letter. Adapt the language and format to match the country's business conventions if a country is specified."
+    },
+    {
+      "id": "model",
+      "label": "LLM Model",
+      "type": "select",
+      "defaultValue": "gpt-4",
+      "validation": {
+        "options": [
+          { "value": "gpt-4", "label": "GPT-4" },
+          { "value": "gpt-4-turbo", "label": "GPT-4 Turbo" },
+          { "value": "gpt-3.5-turbo", "label": "GPT-3.5 Turbo" },
+          { "value": "claude-3-opus", "label": "Claude 3 Opus" },
+          { "value": "claude-3-sonnet", "label": "Claude 3 Sonnet" }
+        ]
+      }
+    },
+    {
+      "id": "temperature",
+      "label": "Temperature",
+      "type": "number",
+      "defaultValue": 0.3,
+      "validation": {
+        "min": 0,
+        "max": 2
+      }
+    },
+    {
+      "id": "includeMetadata",
+      "label": "Include Metadata",
+      "type": "boolean",
+      "defaultValue": true
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["templateContent", "data"],
+    "requiredOutputs": ["filledDocument"]
+  }
+}

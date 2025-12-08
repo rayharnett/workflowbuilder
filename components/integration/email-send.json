@@ -1,0 +1,119 @@
+{
+  "id": "integration-email-send",
+  "name": "Send Email",
+  "category": "integration",
+  "description": "Send an email with optional attachments",
+  "icon": "Send",
+  "color": "#3B82F6",
+  "inputs": [
+    {
+      "id": "to",
+      "label": "To",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "subject",
+      "label": "Subject",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "body",
+      "label": "Body",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "attachments",
+      "label": "Attachments",
+      "type": "array",
+      "required": false
+    },
+    {
+      "id": "replyToMessageId",
+      "label": "Reply To Message ID",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "success",
+      "label": "Success",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "messageId",
+      "label": "Message ID",
+      "type": "string",
+      "required": false
+    },
+    {
+      "id": "error",
+      "label": "Error",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "properties": [
+    {
+      "id": "smtpHost",
+      "label": "SMTP Host",
+      "type": "text",
+      "required": true,
+      "defaultValue": "smtp.gmail.com"
+    },
+    {
+      "id": "smtpPort",
+      "label": "SMTP Port",
+      "type": "number",
+      "defaultValue": 587,
+      "validation": {
+        "min": 1,
+        "max": 65535
+      }
+    },
+    {
+      "id": "username",
+      "label": "Username/Email",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "password",
+      "label": "Password/App Password",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "fromName",
+      "label": "From Name",
+      "type": "text",
+      "defaultValue": "HR Department"
+    },
+    {
+      "id": "useTLS",
+      "label": "Use TLS",
+      "type": "boolean",
+      "defaultValue": true
+    },
+    {
+      "id": "cc",
+      "label": "CC (comma-separated)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "bcc",
+      "label": "BCC (comma-separated)",
+      "type": "text",
+      "required": false
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["to", "subject", "body"],
+    "requiredOutputs": ["success"]
+  }
+}

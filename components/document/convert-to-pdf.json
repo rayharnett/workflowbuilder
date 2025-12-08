@@ -1,0 +1,148 @@
+{
+  "id": "document-convert-pdf",
+  "name": "Convert to PDF",
+  "category": "document",
+  "description": "Convert documents to PDF format",
+  "icon": "FileDown",
+  "color": "#EC4899",
+  "inputs": [
+    {
+      "id": "content",
+      "label": "Content",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "filename",
+      "label": "Filename",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "pdfBuffer",
+      "label": "PDF Buffer",
+      "type": "object",
+      "required": true
+    },
+    {
+      "id": "pdfPath",
+      "label": "PDF Path",
+      "type": "string",
+      "required": false
+    },
+    {
+      "id": "metadata",
+      "label": "Metadata",
+      "type": "object",
+      "required": false
+    }
+  ],
+  "properties": [
+    {
+      "id": "inputFormat",
+      "label": "Input Format",
+      "type": "select",
+      "defaultValue": "markdown",
+      "required": true,
+      "validation": {
+        "options": [
+          { "value": "markdown", "label": "Markdown" },
+          { "value": "html", "label": "HTML" },
+          { "value": "docx", "label": "Word Document" },
+          { "value": "plaintext", "label": "Plain Text" }
+        ]
+      }
+    },
+    {
+      "id": "pageSize",
+      "label": "Page Size",
+      "type": "select",
+      "defaultValue": "A4",
+      "validation": {
+        "options": [
+          { "value": "A4", "label": "A4" },
+          { "value": "Letter", "label": "Letter (US)" },
+          { "value": "Legal", "label": "Legal" },
+          { "value": "A3", "label": "A3" }
+        ]
+      }
+    },
+    {
+      "id": "orientation",
+      "label": "Orientation",
+      "type": "select",
+      "defaultValue": "portrait",
+      "validation": {
+        "options": [
+          { "value": "portrait", "label": "Portrait" },
+          { "value": "landscape", "label": "Landscape" }
+        ]
+      }
+    },
+    {
+      "id": "margins",
+      "label": "Margins (mm)",
+      "type": "json",
+      "defaultValue": {
+        "top": 25,
+        "right": 25,
+        "bottom": 25,
+        "left": 25
+      }
+    },
+    {
+      "id": "headerTemplate",
+      "label": "Header Template (HTML)",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "id": "footerTemplate",
+      "label": "Footer Template (HTML)",
+      "type": "textarea",
+      "required": false,
+      "defaultValue": "<div style=\"font-size: 10px; text-align: center; width: 100%;\">Page <span class=\"pageNumber\"></span> of <span class=\"totalPages\"></span></div>"
+    },
+    {
+      "id": "displayHeaderFooter",
+      "label": "Display Header/Footer",
+      "type": "boolean",
+      "defaultValue": true
+    },
+    {
+      "id": "saveToFile",
+      "label": "Save to File",
+      "type": "boolean",
+      "defaultValue": false
+    },
+    {
+      "id": "outputDirectory",
+      "label": "Output Directory",
+      "type": "text",
+      "required": false,
+      "conditional": {
+        "field": "saveToFile",
+        "value": true
+      },
+      "defaultValue": "/tmp/pdfs"
+    },
+    {
+      "id": "pdfMetadata",
+      "label": "PDF Metadata",
+      "type": "json",
+      "required": false,
+      "defaultValue": {
+        "title": "Reference Letter",
+        "author": "HR Department",
+        "subject": "Employee Reference",
+        "creator": "Workflow Automation"
+      }
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["content"],
+    "requiredOutputs": ["pdfBuffer"]
+  }
+}

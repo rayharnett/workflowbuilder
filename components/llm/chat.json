@@ -1,0 +1,72 @@
+{
+  "id": "llm-chat",
+  "name": "LLM Chat",
+  "category": "llm",
+  "description": "Maintain a conversation with a language model using chat history",
+  "icon": "MessageCircle",
+  "color": "#8B5CF6",
+  "inputs": [
+    {
+      "id": "message",
+      "label": "User Message",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "history",
+      "label": "Chat History",
+      "type": "array",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "response",
+      "label": "Assistant Response",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "updatedHistory",
+      "label": "Updated History",
+      "type": "array",
+      "required": true
+    }
+  ],
+  "properties": [
+    {
+      "id": "model",
+      "label": "Model",
+      "type": "select",
+      "defaultValue": "gpt-4",
+      "required": true,
+      "validation": {
+        "options": [
+          { "value": "gpt-4", "label": "GPT-4" },
+          { "value": "gpt-3.5-turbo", "label": "GPT-3.5 Turbo" },
+          { "value": "claude-3", "label": "Claude 3" }
+        ]
+      }
+    },
+    {
+      "id": "systemPrompt",
+      "label": "System Prompt",
+      "type": "textarea",
+      "defaultValue": "You are a helpful assistant."
+    },
+    {
+      "id": "temperature",
+      "label": "Temperature",
+      "type": "number",
+      "defaultValue": 0.7,
+      "validation": {
+        "min": 0,
+        "max": 2
+      }
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["message"],
+    "requiredOutputs": ["response", "updatedHistory"]
+  }
+}

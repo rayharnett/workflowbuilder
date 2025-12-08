@@ -1,0 +1,120 @@
+{
+  "id": "llm-completion",
+  "name": "LLM Completion",
+  "category": "llm",
+  "description": "Generate text completion using a language model with advanced configuration options",
+  "icon": "Sparkles",
+  "color": "#8B5CF6",
+  "inputs": [
+    {
+      "id": "prompt",
+      "label": "Prompt",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "context",
+      "label": "Context",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "completion",
+      "label": "Completion",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "metadata",
+      "label": "Metadata",
+      "type": "object",
+      "required": false
+    }
+  ],
+  "properties": [
+    {
+      "id": "model",
+      "label": "Model",
+      "type": "select",
+      "defaultValue": "gpt-4",
+      "required": true,
+      "validation": {
+        "options": [
+          { "value": "gpt-4", "label": "GPT-4" },
+          { "value": "gpt-4-turbo", "label": "GPT-4 Turbo" },
+          { "value": "gpt-3.5-turbo", "label": "GPT-3.5 Turbo" },
+          { "value": "claude-3-opus", "label": "Claude 3 Opus" },
+          { "value": "claude-3-sonnet", "label": "Claude 3 Sonnet" }
+        ]
+      }
+    },
+    {
+      "id": "temperature",
+      "label": "Temperature",
+      "type": "number",
+      "defaultValue": 0.7,
+      "validation": {
+        "min": 0,
+        "max": 2
+      }
+    },
+    {
+      "id": "maxTokens",
+      "label": "Max Tokens",
+      "type": "number",
+      "defaultValue": 1000,
+      "validation": {
+        "min": 1,
+        "max": 8192
+      }
+    },
+    {
+      "id": "topP",
+      "label": "Top P",
+      "type": "number",
+      "defaultValue": 1,
+      "validation": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    {
+      "id": "frequencyPenalty",
+      "label": "Frequency Penalty",
+      "type": "number",
+      "defaultValue": 0,
+      "validation": {
+        "min": -2,
+        "max": 2
+      }
+    },
+    {
+      "id": "presencePenalty",
+      "label": "Presence Penalty",
+      "type": "number",
+      "defaultValue": 0,
+      "validation": {
+        "min": -2,
+        "max": 2
+      }
+    },
+    {
+      "id": "stopSequences",
+      "label": "Stop Sequences",
+      "type": "textarea",
+      "defaultValue": ""
+    },
+    {
+      "id": "includeMetadata",
+      "label": "Include Metadata",
+      "type": "boolean",
+      "defaultValue": false
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["prompt"],
+    "requiredOutputs": ["completion"]
+  }
+}

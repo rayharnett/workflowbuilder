@@ -1,0 +1,70 @@
+{
+  "id": "llm-prompt",
+  "name": "LLM Prompt",
+  "category": "llm",
+  "description": "Send a prompt to a language model and receive a response",
+  "icon": "MessageSquare",
+  "color": "#8B5CF6",
+  "inputs": [
+    {
+      "id": "input",
+      "label": "Input",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "id": "output",
+      "label": "Response",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "properties": [
+    {
+      "id": "model",
+      "label": "Model",
+      "type": "select",
+      "defaultValue": "gpt-4",
+      "required": true,
+      "validation": {
+        "options": [
+          { "value": "gpt-4", "label": "GPT-4" },
+          { "value": "gpt-3.5-turbo", "label": "GPT-3.5 Turbo" },
+          { "value": "claude-3", "label": "Claude 3" }
+        ]
+      }
+    },
+    {
+      "id": "prompt",
+      "label": "Prompt Template",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "id": "temperature",
+      "label": "Temperature",
+      "type": "number",
+      "defaultValue": 0.7,
+      "validation": {
+        "min": 0,
+        "max": 2
+      }
+    },
+    {
+      "id": "maxTokens",
+      "label": "Max Tokens",
+      "type": "number",
+      "defaultValue": 1000,
+      "validation": {
+        "min": 1,
+        "max": 4096
+      }
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["input"],
+    "requiredOutputs": ["output"]
+  }
+}

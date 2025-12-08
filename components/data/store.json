@@ -1,0 +1,127 @@
+{
+  "id": "data-store",
+  "name": "Store Data",
+  "category": "data",
+  "description": "Store data to a database, cache, or external storage system",
+  "icon": "Database",
+  "color": "#10B981",
+  "inputs": [
+    {
+      "id": "data",
+      "label": "Data to Store",
+      "type": "any",
+      "required": true
+    },
+    {
+      "id": "key",
+      "label": "Storage Key",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "success",
+      "label": "Success",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "storedKey",
+      "label": "Stored Key",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "error",
+      "label": "Error",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "properties": [
+    {
+      "id": "storageType",
+      "label": "Storage Type",
+      "type": "select",
+      "defaultValue": "database",
+      "required": true,
+      "validation": {
+        "options": [
+          { "value": "database", "label": "Database" },
+          { "value": "cache", "label": "Cache" },
+          { "value": "file", "label": "File System" },
+          { "value": "s3", "label": "S3 Bucket" },
+          { "value": "blob", "label": "Blob Storage" }
+        ]
+      }
+    },
+    {
+      "id": "collection",
+      "label": "Collection/Table Name",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "operation",
+      "label": "Operation",
+      "type": "select",
+      "defaultValue": "insert",
+      "validation": {
+        "options": [
+          { "value": "insert", "label": "Insert" },
+          { "value": "update", "label": "Update" },
+          { "value": "upsert", "label": "Upsert" },
+          { "value": "replace", "label": "Replace" }
+        ]
+      }
+    },
+    {
+      "id": "ttl",
+      "label": "Time to Live (seconds)",
+      "type": "number",
+      "defaultValue": 0,
+      "validation": {
+        "min": 0
+      },
+      "conditional": {
+        "field": "storageType",
+        "value": "cache"
+      }
+    },
+    {
+      "id": "filePath",
+      "label": "File Path",
+      "type": "text",
+      "conditional": {
+        "field": "storageType",
+        "value": "file"
+      }
+    },
+    {
+      "id": "bucket",
+      "label": "Bucket Name",
+      "type": "text",
+      "conditional": {
+        "field": "storageType",
+        "value": "s3"
+      }
+    },
+    {
+      "id": "overwriteExisting",
+      "label": "Overwrite Existing",
+      "type": "boolean",
+      "defaultValue": false
+    },
+    {
+      "id": "validateSchema",
+      "label": "Validate Schema",
+      "type": "boolean",
+      "defaultValue": true
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["data"],
+    "requiredOutputs": ["success", "storedKey"]
+  }
+}

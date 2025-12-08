@@ -1,0 +1,105 @@
+{
+  "id": "control-parallel",
+  "name": "Parallel Execution",
+  "category": "control",
+  "description": "Execute multiple workflow branches in parallel and aggregate results",
+  "icon": "Layers",
+  "color": "#F59E0B",
+  "inputs": [
+    {
+      "id": "input",
+      "label": "Input Data",
+      "type": "any",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "id": "branch1",
+      "label": "Branch 1 Output",
+      "type": "any",
+      "required": false
+    },
+    {
+      "id": "branch2",
+      "label": "Branch 2 Output",
+      "type": "any",
+      "required": false
+    },
+    {
+      "id": "branch3",
+      "label": "Branch 3 Output",
+      "type": "any",
+      "required": false
+    },
+    {
+      "id": "aggregated",
+      "label": "Aggregated Results",
+      "type": "array",
+      "required": true
+    }
+  ],
+  "properties": [
+    {
+      "id": "numBranches",
+      "label": "Number of Branches",
+      "type": "number",
+      "defaultValue": 2,
+      "required": true,
+      "validation": {
+        "min": 2,
+        "max": 10
+      }
+    },
+    {
+      "id": "waitForAll",
+      "label": "Wait for All Branches",
+      "type": "boolean",
+      "defaultValue": true
+    },
+    {
+      "id": "timeout",
+      "label": "Timeout (seconds)",
+      "type": "number",
+      "defaultValue": 30,
+      "validation": {
+        "min": 1,
+        "max": 300
+      }
+    },
+    {
+      "id": "aggregationStrategy",
+      "label": "Aggregation Strategy",
+      "type": "select",
+      "defaultValue": "array",
+      "validation": {
+        "options": [
+          { "value": "array", "label": "Array of Results" },
+          { "value": "merge", "label": "Merge Objects" },
+          { "value": "first", "label": "First Complete" },
+          { "value": "fastest", "label": "Fastest Response" }
+        ]
+      }
+    },
+    {
+      "id": "failOnError",
+      "label": "Fail on Any Error",
+      "type": "boolean",
+      "defaultValue": false
+    },
+    {
+      "id": "maxConcurrency",
+      "label": "Max Concurrency",
+      "type": "number",
+      "defaultValue": 5,
+      "validation": {
+        "min": 1,
+        "max": 20
+      }
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["input"],
+    "requiredOutputs": ["aggregated"]
+  }
+}

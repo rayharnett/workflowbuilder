@@ -1,0 +1,118 @@
+{
+  "id": "integration-email-poll",
+  "name": "Email Poll",
+  "category": "integration",
+  "description": "Poll an email mailbox and retrieve new messages based on criteria",
+  "icon": "Mail",
+  "color": "#3B82F6",
+  "inputs": [
+    {
+      "id": "trigger",
+      "label": "Trigger",
+      "type": "any",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "emails",
+      "label": "Emails",
+      "type": "array",
+      "required": true
+    },
+    {
+      "id": "selectedEmail",
+      "label": "Selected Email",
+      "type": "object",
+      "required": false
+    }
+  ],
+  "properties": [
+    {
+      "id": "mailboxType",
+      "label": "Mailbox Type",
+      "type": "select",
+      "defaultValue": "imap",
+      "required": true,
+      "validation": {
+        "options": [
+          { "value": "imap", "label": "IMAP" },
+          { "value": "exchange", "label": "Microsoft Exchange" },
+          { "value": "gmail", "label": "Gmail API" }
+        ]
+      }
+    },
+    {
+      "id": "host",
+      "label": "Mail Server Host",
+      "type": "text",
+      "required": true,
+      "defaultValue": "imap.gmail.com"
+    },
+    {
+      "id": "port",
+      "label": "Port",
+      "type": "number",
+      "defaultValue": 993,
+      "validation": {
+        "min": 1,
+        "max": 65535
+      }
+    },
+    {
+      "id": "username",
+      "label": "Username/Email",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "password",
+      "label": "Password/App Password",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "folder",
+      "label": "Folder",
+      "type": "text",
+      "defaultValue": "INBOX"
+    },
+    {
+      "id": "pollInterval",
+      "label": "Poll Interval (seconds)",
+      "type": "number",
+      "defaultValue": 60,
+      "validation": {
+        "min": 10,
+        "max": 3600
+      }
+    },
+    {
+      "id": "markAsRead",
+      "label": "Mark as Read",
+      "type": "boolean",
+      "defaultValue": false
+    },
+    {
+      "id": "llmFilter",
+      "label": "LLM Filter Instruction",
+      "type": "textarea",
+      "required": true,
+      "defaultValue": "Check if this email is from an employee requesting a reference letter. Return true if it matches this criteria, false otherwise."
+    },
+    {
+      "id": "maxEmails",
+      "label": "Max Emails to Process",
+      "type": "number",
+      "defaultValue": 10,
+      "validation": {
+        "min": 1,
+        "max": 100
+      }
+    }
+  ],
+  "validation": {
+    "requiredInputs": [],
+    "requiredOutputs": ["emails"]
+  }
+}

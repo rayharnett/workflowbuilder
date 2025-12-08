@@ -1,0 +1,58 @@
+{
+  "id": "control-loop",
+  "name": "Loop",
+  "category": "control",
+  "description": "Iterate over a collection and execute workflow for each item",
+  "icon": "Repeat",
+  "color": "#F59E0B",
+  "inputs": [
+    {
+      "id": "collection",
+      "label": "Collection",
+      "type": "array",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "id": "item",
+      "label": "Current Item",
+      "type": "any",
+      "required": true
+    },
+    {
+      "id": "index",
+      "label": "Current Index",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "results",
+      "label": "All Results",
+      "type": "array",
+      "required": true
+    }
+  ],
+  "properties": [
+    {
+      "id": "maxIterations",
+      "label": "Max Iterations",
+      "type": "number",
+      "defaultValue": 100,
+      "validation": {
+        "min": 1,
+        "max": 10000
+      }
+    },
+    {
+      "id": "parallel",
+      "label": "Run in Parallel",
+      "type": "boolean",
+      "defaultValue": false
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["collection"],
+    "requiredOutputs": ["item", "index", "results"]
+  }
+}

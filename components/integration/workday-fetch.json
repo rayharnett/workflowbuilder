@@ -1,0 +1,98 @@
+{
+  "id": "integration-workday-fetch",
+  "name": "Workday Employee Data",
+  "category": "integration",
+  "description": "Fetch employee data from Workday HCM system",
+  "icon": "Users",
+  "color": "#3B82F6",
+  "inputs": [
+    {
+      "id": "employeeId",
+      "label": "Employee ID",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "emailAddress",
+      "label": "Email Address",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "employeeData",
+      "label": "Employee Data",
+      "type": "object",
+      "required": true
+    },
+    {
+      "id": "filteredData",
+      "label": "Filtered Data",
+      "type": "object",
+      "required": false
+    }
+  ],
+  "properties": [
+    {
+      "id": "workdayTenant",
+      "label": "Workday Tenant",
+      "type": "text",
+      "required": true,
+      "defaultValue": "company"
+    },
+    {
+      "id": "apiEndpoint",
+      "label": "API Endpoint",
+      "type": "text",
+      "required": true,
+      "defaultValue": "https://wd2-impl-services1.workday.com/ccx/service"
+    },
+    {
+      "id": "username",
+      "label": "Integration Username",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "password",
+      "label": "Integration Password",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "dataFields",
+      "label": "Data Fields to Retrieve",
+      "type": "multiselect",
+      "validation": {
+        "options": [
+          { "value": "personalInfo", "label": "Personal Information" },
+          { "value": "jobInfo", "label": "Job Information" },
+          { "value": "compensation", "label": "Compensation" },
+          { "value": "performance", "label": "Performance Reviews" },
+          { "value": "skills", "label": "Skills & Competencies" },
+          { "value": "education", "label": "Education" },
+          { "value": "certifications", "label": "Certifications" },
+          { "value": "workHistory", "label": "Work History" }
+        ]
+      }
+    },
+    {
+      "id": "llmFilterInstruction",
+      "label": "LLM Filter Instruction",
+      "type": "textarea",
+      "required": false,
+      "defaultValue": "Extract only the data relevant for a reference letter: employee name, job title, department, employment dates, key skills, and notable achievements. Exclude sensitive information like salary, SSN, and personal contact details."
+    },
+    {
+      "id": "applyLLMFilter",
+      "label": "Apply LLM Filter",
+      "type": "boolean",
+      "defaultValue": true
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["employeeId"],
+    "requiredOutputs": ["employeeData"]
+  }
+}

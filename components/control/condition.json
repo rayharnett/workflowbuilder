@@ -1,0 +1,62 @@
+{
+  "id": "control-condition",
+  "name": "Condition",
+  "category": "control",
+  "description": "Branch workflow execution based on a condition",
+  "icon": "GitBranch",
+  "color": "#F59E0B",
+  "inputs": [
+    {
+      "id": "input",
+      "label": "Input",
+      "type": "any",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "id": "true",
+      "label": "True Branch",
+      "type": "any",
+      "required": false
+    },
+    {
+      "id": "false",
+      "label": "False Branch",
+      "type": "any",
+      "required": false
+    }
+  ],
+  "properties": [
+    {
+      "id": "condition",
+      "label": "Condition",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "id": "operator",
+      "label": "Operator",
+      "type": "select",
+      "defaultValue": "equals",
+      "validation": {
+        "options": [
+          { "value": "equals", "label": "Equals" },
+          { "value": "notEquals", "label": "Not Equals" },
+          { "value": "greaterThan", "label": "Greater Than" },
+          { "value": "lessThan", "label": "Less Than" },
+          { "value": "contains", "label": "Contains" },
+          { "value": "custom", "label": "Custom Expression" }
+        ]
+      }
+    },
+    {
+      "id": "compareValue",
+      "label": "Compare Value",
+      "type": "text"
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["input"]
+  }
+}

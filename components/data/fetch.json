@@ -1,0 +1,66 @@
+{
+  "id": "data-fetch",
+  "name": "Fetch Data",
+  "category": "data",
+  "description": "Fetch data from an external API or database",
+  "icon": "Download",
+  "color": "#10B981",
+  "inputs": [
+    {
+      "id": "trigger",
+      "label": "Trigger",
+      "type": "any",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "data",
+      "label": "Fetched Data",
+      "type": "any",
+      "required": true
+    },
+    {
+      "id": "error",
+      "label": "Error",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "properties": [
+    {
+      "id": "url",
+      "label": "URL",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "method",
+      "label": "HTTP Method",
+      "type": "select",
+      "defaultValue": "GET",
+      "validation": {
+        "options": [
+          { "value": "GET", "label": "GET" },
+          { "value": "POST", "label": "POST" },
+          { "value": "PUT", "label": "PUT" },
+          { "value": "DELETE", "label": "DELETE" }
+        ]
+      }
+    },
+    {
+      "id": "headers",
+      "label": "Headers",
+      "type": "json",
+      "defaultValue": {}
+    },
+    {
+      "id": "body",
+      "label": "Request Body",
+      "type": "json"
+    }
+  ],
+  "validation": {
+    "requiredOutputs": ["data"]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "data-transform",
+  "name": "Transform Data",
+  "category": "data",
+  "description": "Transform data using JavaScript expressions or templates",
+  "icon": "Shuffle",
+  "color": "#10B981",
+  "inputs": [
+    {
+      "id": "input",
+      "label": "Input Data",
+      "type": "any",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "id": "output",
+      "label": "Transformed Data",
+      "type": "any",
+      "required": true
+    }
+  ],
+  "properties": [
+    {
+      "id": "transformType",
+      "label": "Transform Type",
+      "type": "select",
+      "defaultValue": "javascript",
+      "validation": {
+        "options": [
+          { "value": "javascript", "label": "JavaScript Expression" },
+          { "value": "template", "label": "Template String" },
+          { "value": "jsonPath", "label": "JSON Path" }
+        ]
+      }
+    },
+    {
+      "id": "expression",
+      "label": "Expression",
+      "type": "textarea",
+      "required": true
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["input"],
+    "requiredOutputs": ["output"]
+  }
+}
