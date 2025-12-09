@@ -1,8 +1,10 @@
 {
   "name": "Reference Letter Automation",
   "description": "Automatically generate and send reference letters in response to employee email requests",
-  "teamId": { "$oid": "000000000000000000000000" },
-  "status": "active",
+  "teamId": {
+    "$oid": "000000000000000000000000"
+  },
+  "status": "draft",
   "version": 1,
   "nodes": [
     {
@@ -1537,9 +1539,17 @@
     "y": 0,
     "zoom": 0.8
   },
-  "createdBy": { "$oid": "111111111111111111111111" },
-  "createdAt": { "$date": "2025-12-08T00:00:00.000Z" },
-  "lastModifiedBy": { "$oid": "111111111111111111111111" },
-  "lastModifiedAt": { "$date": "2025-12-08T00:00:00.000Z" },
+  "createdBy": {
+    "$oid": "111111111111111111111111"
+  },
+  "createdAt": {
+    "$date": "2025-12-08T00:00:00.000Z"
+  },
+  "lastModifiedBy": {
+    "$oid": "111111111111111111111111"
+  },
+  "lastModifiedAt": {
+    "$date": "2025-12-08T00:00:00.000Z"
+  },
   "__v": 0
 }
