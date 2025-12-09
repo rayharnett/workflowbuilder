@@ -74,6 +74,5 @@ The shipped example (`workflows/reference-letter-automation.json:1`) shows a typ
 - `IMPLEMENTATION_SUMMARY.md:1` recaps the high-level decisions across the stack.
 
 ## Next Steps
-1. Wire your own component definitions into the workflow canvas via `lib/schemas` + the API routes.
-2. Build more example workflows in `workflows/` and commit them to version control for reuse.
-3. Add Playwright or Vitest coverage for any new integrations you introduce.
+1. Wire your own component definitions into the workflow canvas via `components/`.
+2. Add Playwright or Vitest coverage for any new integrations you introduce.
