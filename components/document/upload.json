@@ -1,0 +1,119 @@
+{
+    "id": "document-upload",
+    "name": "Upload Document",
+    "category": "document",
+    "description": "Allow users to upload documents for processing in the workflow",
+    "icon": "Upload",
+    "color": "#EC4899",
+    "inputs": [
+        {
+            "id": "trigger",
+            "label": "Trigger",
+            "type": "any",
+            "required": false
+        }
+    ],
+    "outputs": [
+        {
+            "id": "file",
+            "label": "File Object",
+            "type": "object",
+            "required": true
+        },
+        {
+            "id": "content",
+            "label": "File Content (Base64)",
+            "type": "string",
+            "required": true
+        },
+        {
+            "id": "text",
+            "label": "Extracted Text (Auto)",
+            "type": "string",
+            "required": false
+        },
+        {
+            "id": "filename",
+            "label": "Filename",
+            "type": "string",
+            "required": true
+        }
+    ],
+    "properties": [
+        {
+            "id": "allowedExtensions",
+            "label": "Allowed Extensions",
+            "type": "multiselect",
+            "defaultValue": [
+                "pdf",
+                "docx",
+                "txt",
+                "jpg",
+                "png"
+            ],
+            "validation": {
+                "options": [
+                    {
+                        "value": "pdf",
+                        "label": "PDF"
+                    },
+                    {
+                        "value": "docx",
+                        "label": "Word (DOCX)"
+                    },
+                    {
+                        "value": "txt",
+                        "label": "Text (TXT)"
+                    },
+                    {
+                        "value": "md",
+                        "label": "Markdown"
+                    },
+                    {
+                        "value": "jpg",
+                        "label": "JPEG Image"
+                    },
+                    {
+                        "value": "png",
+                        "label": "PNG Image"
+                    },
+                    {
+                        "value": "csv",
+                        "label": "CSV"
+                    },
+                    {
+                        "value": "json",
+                        "label": "JSON"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "maxSizeMB",
+            "label": "Max Size (MB)",
+            "type": "number",
+            "defaultValue": 10,
+            "validation": {
+                "min": 1,
+                "max": 50
+            }
+        },
+        {
+            "id": "label",
+            "label": "Upload Label",
+            "type": "text",
+            "defaultValue": "Upload your document"
+        },
+        {
+            "id": "required",
+            "label": "Required",
+            "type": "boolean",
+            "defaultValue": true
+        }
+    ],
+    "validation": {
+        "requiredOutputs": [
+            "file"
+        ]
+    }
+}
