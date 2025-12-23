@@ -169,6 +169,65 @@ Convert documents to PDF format with professional styling options.
 
 ---
 
+### 6. Extract Data with LLM (`document/extract-data-llm.json`)
+**ID**: `document-extract-data-llm`  
+**Icon**: FileScan  
+
+Extract structured data from documents using a multimodal LLM.
+
+**Key Features**:
+- Multimodal extraction (Text/Image)
+- Schema-based structured output
+- Configurable LLM model
+- Temperature control for precision
+- JSON Schema validation
+
+**Inputs**:
+- Document Content (required)
+- Extraction Prompt (optional)
+
+**Outputs**:
+- Extracted Data (object)
+- Raw Text (string)
+- Metadata (object)
+
+**Use Cases**:
+- Invoice processing
+- Form data extraction
+- Resume parsing
+- Receipt digitization
+---
+
+### 7. Upload Document (`document/upload.json`)
+**ID**: `document-upload`  
+**Icon**: Upload  
+
+Allow users to upload documents for processing in the workflow.
+
+**Key Features**:
+- Drag and drop interface support
+- File type validation
+- Size limit enforcement
+- Automatic basic text extraction
+- Returns Base64 content for downstream processing
+
+**Inputs**:
+- Trigger (optional)
+
+**Outputs**:
+- File Object (object)
+- File Content (Base64 string)
+- Extracted Text (string)
+- Filename (string)
+
+**Use Cases**:
+- User data entry
+- Receipt submission
+- Resume upload
+- Image processing pipeline
+
+---
+
 ## Integration with Existing Components
 
 These new components work seamlessly with existing components:
