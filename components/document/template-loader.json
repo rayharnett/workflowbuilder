@@ -1,0 +1,77 @@
+{
+  "id": "document-template-loader",
+  "name": "Load Document Template",
+  "category": "document",
+  "description": "Loads document templates from filesystem or external sources",
+  "icon": "FileText",
+  "color": "#EC4899",
+  "inputs": [
+    {
+      "id": "trigger",
+      "label": "Trigger",
+      "type": "any",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "output",
+      "label": "Template Content",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "metadata",
+      "label": "Template Metadata",
+      "type": "object",
+      "required": false
+    }
+  ],
+  "properties": [
+    {
+      "id": "templatePath",
+      "label": "Template Path",
+      "type": "text",
+      "required": true,
+      "defaultValue": "doc_templates/SAR_letters/uk/SAR.docx"
+    },
+    {
+      "id": "templateType",
+      "label": "Template Type",
+      "type": "select",
+      "required": true,
+      "defaultValue": "docx",
+      "validation": {
+        "options": [
+          { "value": "docx", "label": "Word Document (.docx)" },
+          { "value": "html", "label": "HTML Template" },
+          { "value": "plaintext", "label": "Plain Text" },
+          { "value": "markdown", "label": "Markdown" }
+        ]
+      }
+    },
+    {
+      "id": "description",
+      "label": "Description",
+      "type": "textarea",
+      "required": false,
+      "defaultValue": "Loads Word document template from filesystem"
+    },
+    {
+      "id": "encoding",
+      "label": "File Encoding",
+      "type": "select",
+      "defaultValue": "utf-8",
+      "validation": {
+        "options": [
+          { "value": "utf-8", "label": "UTF-8" },
+          { "value": "utf-16", "label": "UTF-16" },
+          { "value": "ascii", "label": "ASCII" }
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "requiredOutputs": ["output"]
+  }
+}

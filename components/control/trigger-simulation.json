@@ -1,0 +1,36 @@
+{
+  "id": "trigger-simulation",
+  "name": "Simulation Trigger",
+  "category": "control",
+  "description": "Triggers workflow execution for testing and simulation purposes",
+  "icon": "Play",
+  "color": "#F59E0B",
+  "inputs": [],
+  "outputs": [
+    {
+      "id": "output",
+      "label": "Trigger Output",
+      "type": "any",
+      "required": true
+    }
+  ],
+  "properties": [
+    {
+      "id": "description",
+      "label": "Description",
+      "type": "textarea",
+      "required": false,
+      "defaultValue": "Starts document generation workflow for testing"
+    },
+    {
+      "id": "testData",
+      "label": "Test Data",
+      "type": "json",
+      "required": false,
+      "defaultValue": {}
+    }
+  ],
+  "validation": {
+    "requiredOutputs": ["output"]
+  }
+}

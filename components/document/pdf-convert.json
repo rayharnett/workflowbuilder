@@ -1,0 +1,126 @@
+{
+  "id": "pdf-convert",
+  "name": "Convert to PDF",
+  "category": "document",
+  "description": "Converts documents to PDF format with customizable formatting options",
+  "icon": "FileDown",
+  "color": "#EC4899",
+  "inputs": [
+    {
+      "id": "input",
+      "label": "Document Content",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "id": "output",
+      "label": "PDF File",
+      "type": "object",
+      "required": true
+    },
+    {
+      "id": "outputPath",
+      "label": "Output Path",
+      "type": "string",
+      "required": false
+    },
+    {
+      "id": "metadata",
+      "label": "Metadata",
+      "type": "object",
+      "required": false
+    }
+  ],
+  "properties": [
+    {
+      "id": "inputFormat",
+      "label": "Input Format",
+      "type": "select",
+      "defaultValue": "plaintext",
+      "validation": {
+        "options": [
+          { "value": "plaintext", "label": "Plain Text" },
+          { "value": "html", "label": "HTML" },
+          { "value": "markdown", "label": "Markdown" },
+          { "value": "docx", "label": "Word Document" }
+        ]
+      }
+    },
+    {
+      "id": "pageSize",
+      "label": "Page Size",
+      "type": "select",
+      "defaultValue": "A4",
+      "validation": {
+        "options": [
+          { "value": "A4", "label": "A4" },
+          { "value": "Letter", "label": "Letter (US)" },
+          { "value": "Legal", "label": "Legal" },
+          { "value": "A3", "label": "A3" }
+        ]
+      }
+    },
+    {
+      "id": "orientation",
+      "label": "Orientation",
+      "type": "select",
+      "defaultValue": "portrait",
+      "validation": {
+        "options": [
+          { "value": "portrait", "label": "Portrait" },
+          { "value": "landscape", "label": "Landscape" }
+        ]
+      }
+    },
+    {
+      "id": "margins",
+      "label": "Margins (mm)",
+      "type": "json",
+      "defaultValue": {
+        "top": 25,
+        "right": 25,
+        "bottom": 25,
+        "left": 25
+      }
+    },
+    {
+      "id": "outputPath",
+      "label": "Output Path",
+      "type": "text",
+      "required": false,
+      "defaultValue": "output/generated_documents/"
+    },
+    {
+      "id": "filename",
+      "label": "Output Filename",
+      "type": "text",
+      "required": false,
+      "defaultValue": "document_{{timestamp}}"
+    },
+    {
+      "id": "description",
+      "label": "Description",
+      "type": "textarea",
+      "required": false,
+      "defaultValue": "Converts completed Word document to PDF format"
+    },
+    {
+      "id": "includeTableOfContents",
+      "label": "Include Table of Contents",
+      "type": "boolean",
+      "defaultValue": false
+    },
+    {
+      "id": "compression",
+      "label": "Enable Compression",
+      "type": "boolean",
+      "defaultValue": true
+    }
+  ],
+  "validation": {
+    "requiredInputs": ["input"],
+    "requiredOutputs": ["output"]
+  }
+}
